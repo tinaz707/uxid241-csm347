@@ -20,8 +20,6 @@ function recipe_card(array $recipe):string{
 
     $buttons = ''; //not logged in means no button(since its empty)
 
-    //for beta testing purposes an empty image
-    $image = '';
 
     if(isset($_SESSION['user_id'])){
 
@@ -33,13 +31,7 @@ function recipe_card(array $recipe):string{
             <a href="admin/edit-recipe.php?recipe_id='.(int)($recipe["recipe_id"]).'" class="admin-button">Edit</a>                    
             <a href="admin/delete-recipe.php?recipe_id='.(int)($recipe["recipe_id"]).'" class="admin-button">Delete</a>                    
 
-                </div>';
-    }
-
-    //if image is not null
-    if ($recipe["main_image"] !== null){
-        $image = '<img src="'.e($recipe["main_image"]).'" alt="completed recipe image">';
-
+        </div>';
     }
 
     //used AI to trouble shoot this...had href on the outside so it was creating an extra <a> and messing up my grid...put it inside the div and it worked!
