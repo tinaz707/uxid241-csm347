@@ -39,3 +39,5 @@ ChatGPT-6:
 //Helped to figure out how to show the recipe's category on the edit page
 //Help with Image uploaded logic + provided certain lines of code when troubleshooting 
 //Used to build transition for closing and opening mobile navbar
+//Used AI to only understand an alternative way to do my categories functions (if/else statement)
+    //Ai helped troubleshoot errors with the new statements 

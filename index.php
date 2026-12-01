@@ -2,26 +2,98 @@
 declare(strict_types=1);
 session_start();
 
-
-$conn = require_once 'data/db.php';
+$conn = require_once 'data/db.php'; //require_once = file included ONCE; prevents defining functions twice
 require_once 'functions.php';
 
-$search = trim_value('name'); //defines user input
-$categories = trim_value('category'); //php reads top to bottom so this has to be first
-$errors =search_error($search); //array for errors
 
-    if ($search !== ''){ //if the search is not empty...
+//USER INPUT===========================================================================
+$search = trim_value('name');                       //defines user input
+$categories = trim_value('category');               //php reads top to bottom so this has to be first
+$errors = search_error($search);                     //array for errors
+//=========================================================================
 
-                //SEARCHHH
+//CATEGORY=========================================================================
+
+    //AI to troubleshoot all buttons being active with one click
+    //AI Answer: Since you want to use if/else statements, give each category its own variables
+
+
+    //Click button again -> remove value -> click again -> add value
+    if ($categories === '1'){
+        $chicken_value = ''; //next click action
+        $chicken_class = 'active'; //currently happening
+    } else{
+        $chicken_value = '1';
+        $chicken_class = '';
+
+    }
+
+    if ($categories === '2'){
+        $beef_value = '';
+        $beef_class = 'active';
+    } else{
+        $beef_value = '2';
+        $beef_class = '';
+
+    }
+
+    if ($categories === '3'){
+        $veg_value = '';
+        $veg_class = 'active';
+    } else{
+        $veg_value = '3';
+        $veg_class = '';
+
+    }
+
+    if ($categories === '4'){
+        $sea_value = '';
+        $sea_class = 'active';
+    } else{
+        $sea_value = '4';
+        $sea_class = '';
+
+    }
+
+
+    if ($categories === '5'){
+        $pork_value = '';
+        $pork_class = 'active';
+    } else{
+        $pork_value = '5';
+        $pork_class = '';
+
+    }
+
+
+    if ($categories === '6'){
+        $turkey_value = '';
+        $turkey_class = 'active';
+    } else{
+        $turkey_value = '6';
+        $turkey_class = '';
+
+    }
+//=========================================================================
+
+
+
+
+//elseif b/c only want one SQL query to determine which recipes are displayed
+
+    if ($search !== ''){                            //if the search is not empty...
+
+                //SEARCH
                 $like = '%' . $search . '%'; //W4 Lecture -- user input ex %chicken% -- tells SQL to find titles containing 'chicken'
                 
-                //sql = WHAT i want my db to do
+                //sql = WHAT I want my db to do
                 $sql = 'SELECT * FROM recipes
-                        WHERE title LIKE ?'; // ? = value provided/ like a blank
+                        WHERE title LIKE ?'; // ? = placeholder 
 
                 $result = mysqli_execute_query($conn, $sql, [$like]);
-                    //conn = use my db | sql = execute this sql statment | [$like] = put this value into ? | and then save the resule into $result
-                                            
+                    //conn = use my db | sql = execute this sql statement | [$like] = put this value into ? 
+                    //prepared statement = MYSQL treats input as data ! (more safer)
+
                 //CATEGORY
             } elseif ($categories !== ''){ //if category is not empty..
                     $sql = 'SELECT * FROM recipes
@@ -33,9 +105,8 @@ $errors =search_error($search); //array for errors
                     $result = mysqli_execute_query($conn, $sql);
             }
     
-            $recipes = mysqli_fetch_all($result, MYSQLI_ASSOC);
-
-//===================
+            $recipes = mysqli_fetch_all($result, MYSQLI_ASSOC); //organize into associative array(organized by columns in my db ) 
+//=====================================================================================
 ?>
 
 <!DOCTYPE html>
@@ -48,6 +119,7 @@ $errors =search_error($search); //array for errors
     <link rel="stylesheet" href="styles/normalize.css">
     <link rel="stylesheet" href="styles/main.css"> <!--renamed to main bc xxamp wasn't loading it when it was called styles???-->
 </head>
+ 
 <body>
     
     
@@ -74,7 +146,7 @@ $errors =search_error($search); //array for errors
 <main>
     <div class="search-bar">
         <form id="search-bar-style" action='index.php' method="get">
-            <input id="search-input" placeholder="Search for a yummy recipe!" type="text" name="name" />
+            <input id="search-input" placeholder="Search for a yummy recipe!" type="text" name="name"/>
             <button type="submit" aria-label="Search">
                 
             </button>
@@ -89,34 +161,34 @@ $errors =search_error($search); //array for errors
 
     <div class="filter">
         <p>Filters:</p>
-    <!--AI to gelp fix my button formatiing...was missing a form! without the form(how _GET gets the info) the "submit" means nothing-->
-        <div>
-            <form action="index.php" method="get" class="filter-choices"> <!--VALUE IS DECIDING WHAT THE NEXT CLICK DOES - ?=(echo the result) is $categories === '1'( is chicken ALREADY selected) then '?(if true)' do nothing when clicked again(turn filter off) ': (if false/other wise) turn it back on(click it again)-->
-                <button type="submit" name="category" value="<?= $categories === '1' ? '' : '1' ?>" class="filter-choices-button <?= $categories === '1' ? 'active' : '' ?>"> <!--AI: helped to figure out how to add a class: if categories = to '1' echo out active, otherwise echo out nothing/empty ''-->
-                    Chicken
+    <!--AI to help fix my button formatting...was missing a form! without the form(how _GET gets the info) the "submit" means nothing-->
+    <!--Originally had AI here that helped determine toggling button; replaced it with an if statement(something I actually understand) -->    <div>
+            <form action="index.php" method="get" class="filter-choices"> 
+                <button type="submit" name="category" value="<?= $chicken_value ?>" class="filter-choices-button <?= $chicken_class?>"> 
+                 Chicken
                 </button>
 
-                <button type="submit" name="category" value="<?= $categories === '2' ? '' : '2' ?>" class="filter-choices-button <?= $categories === '2' ? 'active' : '' ?>">
+                <button type="submit" name="category" value="<?= $beef_value ?>" class="filter-choices-button <?= $beef_class?>">
                     Beef
                 </button>
 
                 
-                <button type="submit" name="category" value="<?= $categories === '3' ? '' : '3' ?>" class="filter-choices-button <?= $categories === '3' ? 'active' : '' ?>">
+                <button type="submit" name="category" value="<?= $veg_value ?>" class="filter-choices-button <?= $veg_class?>">
                     Vegetarian
                 </button>
                 
                 
-                <button type="submit" name="category" value="<?= $categories === '4' ? '' : '4' ?>" class="filter-choices-button <?= $categories === '4' ? 'active' : '' ?>">
+                <button type="submit" name="category" value="<?= $sea_value ?>" class="filter-choices-button <?= $sea_class?>">
                     Seafood
                 </button>
                 
                 
-               <button type="submit" name="category" value="<?= $categories === '5' ? '' : '5' ?>" class="filter-choices-button <?= $categories === '5' ? 'active' : '' ?>">
+               <button type="submit" name="category" value="<?= $pork_value ?>" class="filter-choices-button <?= $pork_class?>">
                     Pork
                 </button>
                 
                 
-                <button type="submit" name="category" value="<?= $categories === '6' ? '' : '6' ?>" class="filter-choices-button <?= $categories === '6' ? 'active' : '' ?>">
+                <button type="submit" name="category" value="<?= $turkey_value ?>" class="filter-choices-button <?= $turkey_class?>">
                     Turkey
                 </button>
 

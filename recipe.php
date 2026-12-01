@@ -2,18 +2,13 @@
 declare(strict_types=1);
 session_start();
 
-// checking for errors for hosting
-ini_set('display_errors', '1');
-ini_set('display_startup_errors', '1');
-error_reporting(E_ALL);
-//
 
 $conn = require_once __DIR__ . '/data/db.php';
 require_once __DIR__ . '/functions.php';
 
 
 //get id through url
-$id = (int) $_GET ['recipe_id'];
+$id = (int) $_GET ['recipe_id']; //getting id from URL..
 
 $sql = 'SELECT * FROM recipes WHERE recipe_id = ?'; //was missing the ? smh
 $results = mysqli_execute_query(
