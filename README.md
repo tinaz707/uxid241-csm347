@@ -1,3 +1,9 @@
+# Case Study!
+[View YUM! Live Site](https://digmstudents.westphal.drexel.edu/~csm347/idm232/case-study)
+<br>
+[View YUM! Case Study Code](case-study.html)
+
+
 # uxid241-csm347
 IDM 232/UXID241 - YUM! is an online cookbook build with PHP, MySQL, HTML, and CSS. Users are able to browse recipes, search recipes through a search bar, and filter recipes by categories. Included is also a login where logged in users have access to adding, editing and even deleting recipes!
 
@@ -19,25 +25,48 @@ Overall: Used to help understand some of the concepts as well as using it for gu
 
 ChatGPT-6:
 //Helped me with figuring out how to upload data into the database
+<br>
 //Helped develop logic for my $recipes loop and to be able to find matching recipes in an array
+<br>
 //Helped implement a conditional to display a message when no matching recipes are found
+<br>
 //Helped setting up foreach loop to correctly show recipe title and description 
+<br>
 //Helped connect search results to the main recipe list
+<br>
 //Helped understand any errors that came along the process
+<br>
 //Help fix my button formatting...was missing a form! to get the $_GET
-//Helped figure out how to add a class when button was clicked <?= $categories === '1' ? 'active' : '' ?>
-    //Also used this logic to figure out how to have the button be selected and unselected and used AI to verify logic was correct
+<br>
+//Helped figure out how to add a class when button was clicked <?= $categories === '1' ? 'active' : '' ?> | Also used this logic to figure out how to have the button be selected and unselected and used AI to verify logic was correct | (updated version no longer uses this method)
+<br>
 //Helped troubleshoot my categories function when I came across errors
+<br>
 //Help troubleshoot my recipe_card issue with the main_image; forgot to add a '.' at the end of '.e($recipe["main_image"]).' 
+<br>
 //Used to fix responsive CSS styling 
+<br>
 //Help to Verify what steps to take for building out the log in, helped troubleshoot errors and remove redundant code I had
+<br>
 //Help to figure out changing login to logout in the header once user was logged in
+<br>
 //Helped troubleshoot when I changed the search and category filtering to prepared SQL statements
+<br>
 //Helped troubleshooting when I continued to update the recipe_card function
+<br>
 //Helped to figure out how to explode with line breaks ("\n")
+<br>
 //Helped figure out where the value goes for a <textarea>
+<br>
 //Helped to figure out how to show the recipe's category on the edit page
+<br>
 //Help with Image uploaded logic + provided certain lines of code when troubleshooting 
+<br>
 //Used to build transition for closing and opening mobile navbar
+<br>
 //Used AI to only understand an alternative way to do my categories functions (if/else statement)
-    //Ai helped troubleshoot errors with the new statements 
+//Ai helped troubleshoot errors with the new statements 
+<br>
+//AI to help tighten my Case Study content
+<br>
+//AI to help fix image responsiveness and elements on recipe page 

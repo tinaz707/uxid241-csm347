@@ -3,10 +3,16 @@ declare(strict_types=1);
 session_start();
 
 
+session_start();
+
+if (!isset($_SESSION['user_id'])) { 
+  header('Location: ../index.php');
+  exit;
+}
+
 if (empty($_SESSION['csrf_token'])) {
   $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 } //from W6 lecture CSRF token -> checks if request came from my website (security check..)
-
 
 //guard
 if (!isset($_SESSION['user_id'])) { //if user is not logged in kick them out!
@@ -16,7 +22,6 @@ if (!isset($_SESSION['user_id'])) { //if user is not logged in kick them out!
 
 $conn = require_once __DIR__ . '/../data/db.php';
 require_once __DIR__ . '/../functions.php';
-
  
 $errors = [];
 

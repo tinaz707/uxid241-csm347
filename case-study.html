@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christina Mathews | Case Study</title>
+    
+    <link rel="stylesheet" href="styles/normalize.css">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+
+      
+    <header>
+        <div class="hero-case-study">       
+                <img class="hero-image" src="assets/images/case-study/cs-hero.png" alt="image YUM!'s Logo and features of the YUM! website ">
+                
+        </div>
+    </header> 
+    
+    <main class="case-study">
+
+        <h1>Christina Mathews | IDM 232 Case Study</h1>
+
+        <!-- OVERVIEW=============================================== -->
+        <section>
+            <h2>Overview</h2>
+            <p>
+                YUM! is an online cookbook built with PHP, MySQL, HTML, and CSS. Users are able to browse recipes, search recipes through a search bar, and filter recipes by categories. It also has a login where authorized users can add, edit, and delete recipes! 
+            </p>
+            <p>
+                My main challenge was using PHP, a language I hadn't even used before, to get each of these features to work together. By the end of ten weeks of development, YUM! Became a functional website!
+            </p>
+        
+        </section>
+
+        <!-- CHALLENGES=============================================== -->
+        <section>
+            <h2>Context and Challenge</h2>
+            <p>With ten weeks, a folder full of recipe images, a spreadsheet of 40 recipe details, and myself, I took it upon myself to create an accessible cookbook recipe! The website was designed for users looking for a quick recipe to make, while also allowing authorized users to be able to manage their recipes.
+</p>
+            
+            </p>
+
+            <h4>Problem:</h4>
+            <p>
+                With only a handful of data I needed to find a way to showcase that information for anyone to view. I couldn't just use HTML and CSS and create a static website; then there wouldn't be much user interaction available. This meant diving into PHP and MySQL, two coding languages I had no experience in. 
+            </p>
+
+            <p>To make YUM! a true cookbook, I set two simple goals:</p>
+            <ul>
+                <li>Allow visitors to browse a recipe without having to scroll through all 40</li>
+                <li>Allow for an authorized admin login so users can add, edit, and even delete recipes</li>
+            </ul>
+
+        </section>
+
+        <!-- PROCESS=============================================== -->
+        <section>
+            <h2>Process and Insight</h2>
+
+            <div class="pi-design">
+                 <h4>Design</h4>
+
+                <div class="logo">
+                    <p>
+                        Before I jumped straight into coding the front-end, created wireframes in Figma to get a basis of how I might want the layout. Once I was confident with my designs I moved onto branding. I used Procreate and experimented with potential logos and names before creating YUM!
+                    </p>
+
+                    <img src="assets/images/case-study/logo-designs.png" alt="process of YUM!'s logo design">
+
+                </div>
+
+                <div class="design-system">
+                    <p>I also created a design system in Figma, establishing a warm color palette and typography to give a more welcoming and inviting feel while keeping the design consistent across pages.</p>
+                    <div>
+                        <img src="assets/images/case-study/color-board.png" alt="color palette for YUM!">
+                        <img src="assets/images/case-study/type-board.png" alt="typography used for YUM!">
+                    </div>
+                </div>
+
+                <div class="final">
+                    <p>With a homepage designed, I tried out Figma Make to see if it could save me time. I asked it to create a recipe page based on the styles of my Homepage. However, the results I got weren't exactly what I wanted, so I rearranged the elements until I got a layout I was happier with.</p>
+                
+                    <div class="group-img">
+
+                        <figure>
+                            <img src="assets/images/case-study/HP-design.png" alt="Design of YUM!'s homepage">
+                            <figcaption>Homepage</figcaption>
+                        </figure>
+
+                          <figure>
+                        <img src="assets/images/case-study/recipe-page-design.png" alt="Design of YUM!'s individual recipe page">
+                            <figcaption>Recipe Page</figcaption>
+                        </figure>
+                    </div>
+        
+                </div>
+
+            </div>
+
+            <div class="pi-dev-data">
+                <h4>Development and Database:</h4>
+                <p>After finalizing  my Figma designs, I jumped into HTML and CSS to start bringing my website to life.</p>
+                
+                <p>With the front-end mostly finished, I started to work with the back-end using PHP and MySQL. I created three database tables:</p>
+                <ul>
+                    <li>Categories - to store information about each recipe category</li>
+                    <li>Recipes - to store all information about each recipe</li>
+                    <li>Users - to manage admin logins</li>
+                </ul>
+
+                <p>To prepare all the recipe data, a classmate used Claude Code to organize the original files and rename images.  I also used ChatGPT to fill in any missing information before using the AI to combine multiple spreadsheet pages into one. Then I imported it into a MySQL database.</p>
+
+                <p>While I could have separated the ingredients, steps, and images into their own tables, I decided to keep my database simple. Since I was learning this new language, I wanted a structure that didn't overcomplicate things for myself. </p>
+                <img src="assets/images/case-study/tables.png" alt="tables used in YUM!'s database">
+            </div>
+
+            <div class="pi-coding">
+                <h4>Coding Decisions</h4>
+
+                <p>Originally, once a logged-in user clicks a delete button, the recipe would immediately get deleted from the database. Then I asked myself the question: what if a user accidentally deletes a recipe without meaning to? After all, there was no undo button! </p>
+            
+                <p>To address this, I decided to include a separate confirmation page so users would be taken there first. Then users would have another chance to confirm their delete. While it added another step, it reduced the risk of a user or even myself accidentally deleting a recipe.</p>
+            
+                <img src="assets/images/case-study/delete-confirm.jpeg" alt="Snippit of YUM!'s recipe delete page">
+            </div>
+        </section>
+
+        <!-- SOLUTION=============================================== -->
+        <section>
+            <h2>Solution</h2>
+
+            <p>To make browsing through 40 recipes easier, I included a search bar and category buttons to give users different ways of exploring all the recipes. </p>
+        
+            <p>Authorized users can add, edit, delete and also upload images for any new recipes so they fit with the rest. To keep the casual user and authorized users separate, I kept admin pages restricted for authorized users by using PHP sessions and session guards</p>
+
+            <img src="assets/images/case-study/PHP-Session-Guard.png" alt="PHP lines of code for session guard">
+        </section>
+
+        <!-- RESULTS=============================================== -->
+        <section>
+            <h2>Results</h2>
+            <p>With a wrap-up on these ten weeks, I can say I met both of my initial goals. Visitors could find recipes through search and category filtering, while authorized admins could add, edit, and delete recipes through protected admin pages</p>
+
+            <p>If I were able to do this project all over again, I would spend less time on my Figma design and even building the front-end so I could give myself more space for focusing on PHP. It felt like, as weeks went by, I was rushing my backend coding and relying heavily on AI when I couldn't figure out my issues with code. While it helped me move forward, sometimes it resulted in code I didn't fully understand when I reviewed it. </p>
+
+            <p>I did eventually go back through my code and updated lines so everything I had made sense to me and wasn't just kept because it worked. Next time, I would love to try giving myself more time to thoroughly work through my coding issues I come across independently and focus on understanding my solutions before moving forward. </p>
+        </section>
+
+        <div class="cs-button">
+            <a href="https://digmstudents.westphal.drexel.edu/~csm347/idm232/" target="_blank">Check Out YUM!</a>
+        </div>
+
+
+
+    </main>
+ 
+
+</body>
+</html>
+

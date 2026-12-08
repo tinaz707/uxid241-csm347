@@ -43,7 +43,6 @@ $errors = search_error($search);                     //array for errors
     } else{
         $veg_value = '3';
         $veg_class = '';
-
     }
 
     if ($categories === '4'){
@@ -101,7 +100,7 @@ $errors = search_error($search);                     //array for errors
                     $result = mysqli_execute_query($conn, $sql, [$categories]);
 
             } else{ //if search is empty and no category is clicked
-                    $sql = 'SELECT * FROM recipes';
+                    $sql = 'SELECT * FROM recipes ORDER by title asc';
                     $result = mysqli_execute_query($conn, $sql);
             }
     
@@ -132,12 +131,12 @@ $errors = search_error($search);                     //array for errors
 
         <div class="hero">
 
-        <picture>
-             <source media="(max-width: 1024px)" srcset="assets/hero_mobile.png">
-            <img class="hero-image" src="assets/hero_2x.png" alt="image of someone in the kitchen cooking">
+            <picture>
+                <source media="(max-width: 1024px)" srcset="assets/hero_mobile.png">
+                <img class="hero-image" src="assets/hero_2x.png" alt="image of someone in the kitchen cooking">
 
-        </picture>
-            <img class="logo-image" src="assets/logo_2x.png" alt="logo for YUM!">
+            </picture>
+                <img class="logo-image" src="assets/logo_2x.png" alt="logo for YUM!">
         </div>
 
 

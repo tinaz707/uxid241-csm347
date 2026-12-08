@@ -41,8 +41,8 @@ p, h1, h2, h3{
 /*I HAD THIS IN MY ROOT??? SO DOUBLE CHECK STYLES>>>THE HEADER*/
 header{
 
-        /* position: relative; */
-
+        position: relative;
+        z-index: 10;
 
         nav{
             /* position: absolute; */
@@ -159,7 +159,7 @@ body{
         align-items: center;
 
         position: relative; /*helps main flow w layering*/
-        z-index: 1; 
+        z-index: 11; 
         
         margin-top: -90px;
 
@@ -320,10 +320,12 @@ body{
                             h2{
                                 font-size: var(--label-text);
                                 margin: 0;
+                                text-transform: uppercase;
                             }
                             p{
                                 font-size: var(--caption-text);
                                 margin: 0;
+                                font-style: italic;
                             }                
                     }
 
@@ -377,6 +379,7 @@ body{
    /*Recipe page*/
 
     .recipe-main{
+        margin-top: 10px;
 
 
         p, h1, h2, h3{
@@ -439,8 +442,13 @@ body{
                     border: 2px solid var(--grey-brown);
                     border-radius: var(--box-corner);
 
+                 
                     width: 442px;
+                        min-width: 380px;
+
                     height: 338px;
+
+                    flex-shrink: 1; /*AI: Allows it to shrink when there isn't enough space*/
 
                     overflow: hidden;
 
@@ -498,6 +506,8 @@ body{
                 gap: var(--large-gap);
                
                 .ingredients{
+
+
                     background-color: var(--primary-light);
                      padding: 40px;
 
@@ -506,6 +516,7 @@ body{
                     display: flex;
                     flex-direction: column;
                     gap: 24px;
+                    max-height: max-content;
 
                     hr{
                         background-color: var(--grey-brown);
@@ -549,6 +560,8 @@ body{
                     }
 
                     .ingredients-list-box{
+
+                        max-width: 330px;
                     
                         h2{
                             text-transform: uppercase;
@@ -839,9 +852,6 @@ body{
         }
     }
 
-   
-   
-
     footer{
         background-color: var(--primary);
         padding: 32px 120px;
@@ -876,7 +886,118 @@ body{
         }
 
     }
+
+    /*CASE STUDY*/
+
+    .hero-case-study{
+        .hero-image{
+            width: 100%;
+        }
+
+
+    }
+    .case-study{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 64px 24px;
+
+        h2{
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h4{
+             margin: 24px 0 10px;
+        }
+
+        p{
+            margin-bottom: 10px;
+        }
+
+         ul{
+            list-style-type: "✦  ";
+            margin: 0;
+           
+            li{
+                padding: 5px 0;
+            }
+        }
+
+        img{
+          max-width: 80%;
+            height: auto;
+            display: block;
+            margin: 20px auto 30px;
+            
+            border-radius: var(--box-corner);
+            border: solid 2px var(--dark-brown);
+        }
+
+        .group-img{
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+           
+        }
+        figure{
+            padding: 0;
+            margin: 0; 
+            text-align: center;
+            img{
+                margin-bottom: 5px;
+            }
+            figcaption{
+                text-transform: uppercase;
+                font-weight: 700;
+                letter-spacing: 1px;
+            }
+        }
+
+        .cs-button{
+            
+            a{
+                text-decoration: none;
+                font-weight: 700;           
+                color: var(--dark-brown);
+
+            }
+               text-align: center;
+
+            cursor: pointer;
+            padding: 20px 30px;
+            border-radius: var(--box-corner);
+            background-color: transparent;
+            border: 1px solid var(--dark-brown);
+            
+
+            text-transform: uppercase;
+            transition:transform 0.3s ease;
+                
+               
+        }
+        .cs-button:hover{
+
+               a{
+                    
+                color: var(--primary);
+
+            }
+            background-color: var(--dark-brown);
+            border: 1px solid var(--primary);
+            font-weight: 700;
+            transform: scale(1.1);
+        }
+    }
+
+
+
 }
+
+
 @media screen and (max-width: 1024px) {
   
     body{
@@ -1043,8 +1164,8 @@ body{
                 padding: 40px;
             
             .recipe-overview{
-                                padding: 40px 40px 0 40px;
-                                gap: var(--small-gap);
+                    padding: 40px 40px 0 40px;
+                    gap: var(--small-gap);
 
 
                 .recipe-info{

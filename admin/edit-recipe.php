@@ -16,10 +16,6 @@ if (!isset($_SESSION['user_id'])) { //if user is not logged in kick them out(to 
 $conn = require_once __DIR__ . '/../data/db.php';
 require_once __DIR__ . '/../functions.php';
 
-
-
-
-
     $recipe_id = (int) $_GET['recipe_id']; //getting the spefic id --> this works
     $errors = [];
             
@@ -47,8 +43,6 @@ require_once __DIR__ . '/../functions.php';
         exit('Invalid CSRF token');
         } 
         // ====================================
-
-
 
             $title = trim_post('title');
             $subtitle = trim_post('subtitle');
@@ -84,19 +78,16 @@ require_once __DIR__ . '/../functions.php';
                         
                         WHERE recipe_id = ?';
 
-
                 mysqli_execute_query(
                     $conn,
                     $sql,
-                     [$title, $subtitle, $description, $servings, $total_time, $category, $ingredients, $steps, $recipe_id] //no idea about images
+                     [$title, $subtitle, $description, $servings, $total_time, $category, $ingredients, $steps, $recipe_id] 
                 );
 
                 header('Location: ../index.php'); //can't head to recipe page bc of the ingredients using explore(cant use NULL it needs a string)
                 exit; //was missing this --> tells php to stop running the page
 
             }
-
-
         //===============below is stuff for image
 
             //=====UPLOADING SINGLE IMAGES=====================================================
@@ -106,14 +97,14 @@ require_once __DIR__ . '/../functions.php';
         //AI to help clarify this was correct
         //=====MAIN IMAGE ======================================================================
     try{
-                $main_image = 'assets/uploads/' . save_uploads( //send main image through the function and store that in the path ... ex (assets/uploads/chicken.png)
-                $_FILES['photo'] ['tmp_name'],
-                $_FILES['photo'] ['name'],
-                $_FILES['photo'] ['size'],
-                $_FILES['photo'] ['error'],
-                $upload_folder
+        $main_image = 'assets/uploads/' . save_uploads( //send main image through the function and store that in the path ... ex (assets/uploads/chicken.png)
+        $_FILES['photo'] ['tmp_name'],
+        $_FILES['photo'] ['name'],
+        $_FILES['photo'] ['size'],
+        $_FILES['photo'] ['error'],
+        $upload_folder
                 
-            );
+        );
     }
         catch (RuntimeException $e) { //if something goes wrong --> those error messages with throw
             $errors[] = $e->getMessage(); //AI to cut out the example code from lecture and make things work related to what's in my file..    
@@ -131,11 +122,11 @@ require_once __DIR__ . '/../functions.php';
                     $upload_folder
                     
                 );
+                
     }  catch (RuntimeException $e) { //if something goes wrong --> those error messages with throw
             $errors[] = $e->getMessage(); //AI to cut out the example code from lecture and make things work related to what's in my file..    
 
     }
-
 
         //MULTIPLE STEPS IMAGES=======================================
         //AI helped reorganize my code that I had from the lecture -> had some missing brackets and semi-colons//
@@ -179,11 +170,7 @@ require_once __DIR__ . '/../functions.php';
 
     }
 
-
-
     }
-
-
 
 ?>
 
@@ -215,7 +202,7 @@ require_once __DIR__ . '/../functions.php';
        
 
         <!-- things weren't updated AI helped to troubleshoot and gave me value for action / edit-recipe php is changing the db so then the recipe.php reads the db and updates  -->
-        <form id="add-style" action="edit-recipe.php?recipe_id=<?=$recipe_id?>" method="post"> 
+        <form id="add-style" action="edit-recipe.php?recipe_id=<?=$recipe_id?>" method="post" enctype="multipart/form-data"> 
               <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"> 
   
         <fieldset><?php foreach($errors as $error): ?> 

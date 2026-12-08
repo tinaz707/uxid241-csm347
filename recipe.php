@@ -14,7 +14,7 @@ $sql = 'SELECT * FROM recipes WHERE recipe_id = ?'; //was missing the ? smh
 $results = mysqli_execute_query(
     $conn, $sql, [$id]
 );
-$recipe_id = mysqli_fetch_assoc($results);
+$recipe_id = mysqli_fetch_assoc($results); //fetches ONE row 
 
 $ingredients = explode("\n", $recipe_id["ingredients"]); //used AI to help figure out how to explode with line breaks (so i don't need to reupload my db)
 $steps = explode("*", $recipe_id["steps"]);
@@ -40,10 +40,7 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
             include __DIR__  . '/includes/header.php'; //DIR = folder for THIS SPECIFIC PAGE + '(instructions on where to go from there)'
         ?>
 
-           <div class="hero">
-            <img class="hero-image" src="assets/hero_2x.png" alt="">
-            <img class="logo-image" src="assets/logo_2x.png" alt="logo for YUM!">
-        </div>
+          
 
     </header>    
 
@@ -123,7 +120,7 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
                         <div class="step-desc-right">
                             <!--AI helped figured out how to double explode...split into more parts-->
                             <?php foreach ($steps as $key => $step):?>  <!--Loop through the array[steps] and keep track of the position[key] and the text for that step is kept in [step]-->
-                                    <?php
+                                    <?php               //creates array from string
                                         $step_parts = explode(":", $step, 2); // split the string even further into TWO parts (so its everything before ':' and after)
                                                                                 //$step = the text of the specific array line being  user...so for ex step 1 text only
                                     ?>

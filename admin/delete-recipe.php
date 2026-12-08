@@ -18,9 +18,6 @@ require_once __DIR__ . '/../functions.php';
 
 
 
-
-
-
 $recipe_id = (int) $_GET['recipe_id']; //get the id from the index when clicked (getting it from url)
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){ //once user clicks confirms delete...
