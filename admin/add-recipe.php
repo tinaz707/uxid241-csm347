@@ -1,44 +1,38 @@
 <?php
+
 declare(strict_types=1);
-session_start();
 
+require_once __DIR__ . '/../includes/session.php';
 
-session_start();
-
-if (!isset($_SESSION['user_id'])) { 
-  header('Location: ../index.php');
-  exit;
-}
 
 if (empty($_SESSION['csrf_token'])) {
-  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 } //from W6 lecture CSRF token -> checks if request came from my website (security check..)
 
 //guard
 if (!isset($_SESSION['user_id'])) { //if user is not logged in kick them out!
-  header('Location: ../index.php');
-  exit;
+    header('Location: ../index.php');
+    exit;
 }
 
 $conn = require_once __DIR__ . '/../data/db.php';
 require_once __DIR__ . '/../functions.php';
- 
+
 $errors = [];
 
 //FORM SUBMISSION =================================================================
-if($_SERVER['REQUEST_METHOD'] === 'POST'){
-
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         //CSRF ====================================
         $sent = $_POST['csrf_token'] ?? '';
         $known = $_SESSION['csrf_token'] ?? '';
 
 
-       
-        if (!hash_equals($known, $sent)) {
+
+    if (!hash_equals($known, $sent)) {
         http_response_code(403);
         exit('Invalid CSRF token');
-        } 
-        // ====================================    
+    }
+        // ====================================
 
     $title = trim_post('title');                     //get name=title + trim space...
     $subtitle = trim_post('subtitle');
@@ -46,117 +40,171 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     $servings = (int) trim_post('servings');        //get servings + convert value into integer
     $total_time = (int) trim_post('total-time');
-    $category = (int) trim_post('category');    
+    $category = (int) trim_post('category');
 
     $ingredients = trim_post('ingredients');
     $steps = trim_post('steps'); //AI to troubleshoot and realize I only had title and subtitle -> hadn't updated this
 
-
-    //=====UPLOADING SINGLE IMAGES=====================================================
-    $upload_folder =  __DIR__ . '/../assets/uploads'; //folder on server for uploaded images
-    //AI : __DIR__ → PHP automatically replaces this with the folder containing the PHP file you're currently in
-
-    //AI to help clarify this was correct
-    //=====MAIN IMAGE ======================================================================
-   try{
-            $main_image = 'assets/uploads/' . save_uploads( //send main image through the function and store that in the path ... ex (assets/uploads/chicken.png)
-            $_FILES['photo'] ['tmp_name'],
-            $_FILES['photo'] ['name'],
-            $_FILES['photo'] ['size'],
-            $_FILES['photo'] ['error'],
-            $upload_folder
-            
-        );
-   }
-     catch (RuntimeException $e) { //if something goes wrong --> those error messages with throw
-        $errors[] = $e->getMessage(); //AI to cut out the example code from lecture and make things work related to what's in my file..    
-            
-   }
-
-   
-    //=====INGREDIENTS IMAGE ====================================================================
-   try{
-        $ingredients_image = 'assets/uploads/' . save_uploads(
-                $_FILES['ingredients_image'] ['tmp_name'],
-                $_FILES['ingredients_image'] ['name'],
-                $_FILES['ingredients_image'] ['size'],
-                $_FILES['ingredients_image'] ['error'],
-                $upload_folder
-                
-            );
-   }  catch (RuntimeException $e) { //if something goes wrong --> those error messages with throw
-        $errors[] = $e->getMessage(); //AI to cut out the example code from lecture and make things work related to what's in my file..    
-
-   }
-
-
-    //MULTIPLE STEPS IMAGES=======================================
-    //AI helped reorganize my code that I had from the lecture -> had some missing brackets and semi-colons//
-    $step_images = [];
-
-    // Check that step images were submitted and that the names are an array
-    // because name="steps_image[]" allows multiple files                      
-    if (isset($_FILES['steps_image']['name']) && is_array($_FILES['steps_image']['name'])) {
-
-        $files = $_FILES['steps_image'];
-
-        foreach ($files['name'] as $i => $original_name) { //loop through EACH uploaded image
-
-            // if there is a file error(no upload) just skip that one and CONTINUE
-            if ($files['error'][$i] === UPLOAD_ERR_NO_FILE) {
-                continue;
-            }
-
-            try { //try to upload the image...something might go wrong..but save the image
-                $saved = save_uploads( //send image through function | the $saved value is what gets returned so ex 'chicken.png'...
-                    $files['tmp_name'][$i], //tmp location of this '[i]=specific image'
-                    $original_name,
-                    $files['size'][$i],
-                    $files['error'][$i],
-                    $upload_folder
-                );
-
-            $step_images[] = 'assets/uploads/' . $saved; //Add the browser-usable path for this image to the array
-
-
-            } catch (RuntimeException $e) { //if something goes wrong --> those error messages with throw
-
-                    $errors[] = $e->getMessage(); //AI to cut out the example code from lecture and make things work related to what's in my file..
-            
-            }
-
-    
-        }
-
-                $steps_image = implode('*', $step_images);//AI help -> Turn step image array into same * format to match what i have in db
-
-    }
-
     //ERRORS===================================================================
-    if($title === ''){
+    if ($title === '') {
         $errors[] = 'Recipe name is required!';
     }
-     if($subtitle === ''){
+
+    if ($subtitle === '') {
         $errors[] = 'Subtitle is required!';
     }
 
-    //NO ERRORS so...
-    if (empty($errors)){
-        $sql = 'INSERT INTO recipes (title, subtitle, description, servings, total_time, categories_id, main_image, ingredients, ingredients_image, steps, steps_image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'; 
-
-
-        mysqli_execute_query(
-            $conn,
-            $sql,
-            [$title, $subtitle, $description, $servings, $total_time, $category, $main_image, $ingredients, $ingredients_image, $steps, $steps_image]
-        );
-
-        header('Location: ../index.php');
-        exit; 
-      
+    if ($description === '') {
+        $errors[] = 'Description is required!';
     }
 
+    if ($ingredients === '') {
+        $errors[] = 'Ingredients are required!';
+    }
 
+    if ($servings <= 0) {
+        $errors[] = 'Servings must be greater than 0!';
+    }
+
+    if ($total_time <= 0) {
+        $errors[] = 'Total time must be greater than 0!';
+    }
+
+    if ($steps === '') {
+        $errors[] = 'Instructions are required!';
+    }
+    //===================================================================
+
+    //AI GENERATE --> I orginally did have this code but the AI showed me how to seperate it from my if/else statments:
+    // CHECK REQUIRED IMAGES ==========================================
+    if (
+        !isset($_FILES['photo']) ||
+        $_FILES['photo']['error'] === UPLOAD_ERR_NO_FILE
+    ) { //if image is empy or
+        $errors[] = 'Main photo is required!';
+    }
+
+    if (
+        !isset($_FILES['ingredients_image']) ||
+        $_FILES['ingredients_image']['error'] === UPLOAD_ERR_NO_FILE
+    ) {
+        $errors[] = 'Ingredients photo is required!';
+    }
+
+    //AI generate:
+        // CHANGE: Check that step images were actually submitted
+    if (
+            !isset($_FILES['steps_image']['name']) ||
+            !is_array($_FILES['steps_image']['name'])
+    ) {
+        $errors[] = 'Step images are required!';
+    } elseif (
+        !in_array(
+            UPLOAD_ERR_OK,
+            $_FILES['steps_image']['error'],
+            true
+        )
+    ) {
+        $errors[] = 'At least one step image is required!';
+    }
+
+//NO ERRORS so...
+    if (empty($errors)) {
+        //=====UPLOADING SINGLE IMAGES=====================================================
+        $upload_folder =  __DIR__ . '/../assets/uploads'; //folder on server for uploaded images
+        //AI : __DIR__ → PHP automatically replaces this with the folder containing the PHP file you're currently in
+
+        //=====MAIN IMAGE ======================================================================
+        try {
+            $main_image = 'assets/uploads/' . save_uploads( //send main image through the function and store that in the path ... ex (assets/uploads/chicken.png)
+                $_FILES['photo'] ['tmp_name'],
+                $_FILES['photo'] ['name'],
+                $_FILES['photo'] ['size'],
+                $_FILES['photo'] ['error'],
+                $upload_folder
+            );
+        } catch (RuntimeException $e) { //if something goes wrong --> those error messages with throw
+            $errors[] = $e->getMessage(); //AI to cut out the example code from lecture and make things work related to what's in my file..
+        }
+
+
+
+        //=====INGREDIENTS IMAGE ===================================================================
+        if (empty($errors)) {
+            try {
+                $ingredients_image = 'assets/uploads/' . save_uploads(
+                    $_FILES['ingredients_image']['tmp_name'],
+                    $_FILES['ingredients_image']['name'],
+                    $_FILES['ingredients_image']['size'],
+                    $_FILES['ingredients_image']['error'],
+                    $upload_folder
+                );
+            } catch (RuntimeException $e) {
+                $errors[] = $e->getMessage();
+            }
+        }
+
+
+        //MULTIPLE STEPS IMAGES=======================================
+            //AI helped reorganize my code that I had from the lecture -> had some missing brackets and semi-colons//
+
+            $step_images = [];
+
+        if (
+                        empty($errors) &&
+                        isset($_FILES['steps_image']['name']) &&
+                        is_array($_FILES['steps_image']['name'])
+        ) {
+            $files = $_FILES['steps_image'];
+
+            foreach ($files['name'] as $i => $original_name) {
+                if ($files['error'][$i] === UPLOAD_ERR_NO_FILE) {
+                    continue;
+                }
+
+                try {
+                    $saved = save_uploads(
+                        $files['tmp_name'][$i],
+                        $original_name,
+                        $files['size'][$i],
+                        $files['error'][$i],
+                        $upload_folder
+                    );
+
+                    $step_images[] = 'assets/uploads/' . $saved;
+                } catch (RuntimeException $e) {
+                    $errors[] = $e->getMessage();
+                }
+            }
+        }
+
+                    $steps_image = implode('*', $step_images);
+
+        if (empty($errors)) {
+             $sql = 'INSERT INTO recipes (title, subtitle, description, servings, total_time, categories_id, main_image, ingredients, ingredients_image, steps, steps_image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)';
+
+            mysqli_execute_query(
+                $conn,
+                $sql,
+                [
+                    $title,
+                    $subtitle,
+                    $description,
+                    $servings,
+                    $total_time,
+                    $category,
+                    $main_image,
+                    $ingredients,
+                    $ingredients_image,
+                    $steps,
+                    $steps_image
+                ]
+            );
+
+            header('Location: ../index.php');
+            exit;
+        }
+    }
 }
 
 ?>
@@ -192,9 +240,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <form id="add-style" action='add-recipe.php' method="post" enctype="multipart/form-data">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"> 
 
-           <fieldset><?php foreach($errors as $error): ?> 
+           <fieldset><?php foreach ($errors as $error) : ?> 
                         <p class="error"><?= e($error) ?></p>  <!-- '?=' shortcut for echo -->
-                    <?php endforeach;?>
+                     <?php endforeach;?>
 
                 <div class="label-input">
                     <label for="title">Recipe Name</label>
@@ -273,9 +321,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
                 <div class="label-input">
                     <label for="ingredients_image">Ingredient Photo</label>
-                    <!-- <p class="note-for-user">
-                        Image of ingredients is not required but recommended!                    
-                    </p> -->
+                   
                     <input 
                          class="add-input"
                          type="file"

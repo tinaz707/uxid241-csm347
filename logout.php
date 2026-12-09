@@ -1,6 +1,8 @@
 <?php
+
 declare(strict_types=1);
-session_start();
+
+require_once __DIR__ . '/includes/session.php';
 
 // 1. Clear the data for the rest of this request.
 $_SESSION = [];
@@ -10,6 +12,3 @@ session_destroy();
 
 header('Location: index.php');
 exit;
-
-
-?>

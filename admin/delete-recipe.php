@@ -1,16 +1,18 @@
 <?php
+
 declare(strict_types=1);
-session_start();
+
+require_once __DIR__ . '/../includes/session.php';
 
 if (empty($_SESSION['csrf_token'])) {
-  $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 } //from W6 lecture CSRF token -> checks if request came from my website (security check..)
 
 
 //guard
 if (!isset($_SESSION['user_id'])) {
-  header('Location: ../login.php');
-  exit;
+    header('Location: ../login.php');
+    exit;
 }
 
 $conn = require_once __DIR__ . '/../data/db.php';
@@ -20,30 +22,29 @@ require_once __DIR__ . '/../functions.php';
 
 $recipe_id = (int) $_GET['recipe_id']; //get the id from the index when clicked (getting it from url)
 
-if($_SERVER['REQUEST_METHOD'] === 'POST'){ //once user clicks confirms delete...
-
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { //once user clicks confirms delete...
   //CSRF ==================================== check for CSRF token in $_POST ==== VALIDATE
-  $sent = $_POST['csrf_token'] ?? '';
-  $known = $_SESSION['csrf_token'] ?? '';
+    $sent = $_POST['csrf_token'] ?? '';
+    $known = $_SESSION['csrf_token'] ?? '';
 
-  if (!hash_equals($known, $sent)) {
-    http_response_code(403);
-    exit('Invalid CSRF token');
-  } 
+    if (!hash_equals($known, $sent)) {
+        http_response_code(403);
+        exit('Invalid CSRF token');
+    }
   // ====================================
 
 
-  $recipe_id = (int) $_POST['recipe_id']; //int is converting to a integer since  post values are strings.. === DELETE
-  $sql= 'DELETE FROM recipes WHERE recipe_id = ?'; //AI troubleshoot...I had 'id' when i just needed 'recipe_id' bc that is whats in my db
+    $recipe_id = (int) $_POST['recipe_id']; //int is converting to a integer since  post values are strings.. === DELETE
+    $sql = 'DELETE FROM recipes WHERE recipe_id = ?'; //AI troubleshoot...I had 'id' when i just needed 'recipe_id' bc that is whats in my db
 
-  mysqli_execute_query(
-      $conn,
-      $sql,
-      [$recipe_id] //this is that placeholder in sql --> '?'
-  );
+    mysqli_execute_query(
+        $conn,
+        $sql,
+        [$recipe_id]
+    );
 
-  header('Location: ../index.php');
-  exit; 
+    header('Location: ../index.php');
+    exit;
 }
 
 ?>

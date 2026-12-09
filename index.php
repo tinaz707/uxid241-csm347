@@ -1,10 +1,10 @@
 <?php
+
 declare(strict_types=1);
-session_start();
 
-$conn = require_once 'data/db.php'; //require_once = file included ONCE; prevents defining functions twice
-require_once 'functions.php';
-
+require_once __DIR__ . '/includes/session.php';
+$conn = require_once __DIR__ . '/data/db.php'; //require_once = file included ONCE; prevents defining functions twice
+require_once __DIR__ . '/functions.php';
 
 //USER INPUT===========================================================================
 $search = trim_value('name');                       //defines user input
@@ -120,8 +120,6 @@ $errors = search_error($search);                     //array for errors
 </head>
  
 <body>
-    
-    
     <header>
      
         <?php
@@ -163,31 +161,31 @@ $errors = search_error($search);                     //array for errors
     <!--AI to help fix my button formatting...was missing a form! without the form(how _GET gets the info) the "submit" means nothing-->
     <!--Originally had AI here that helped determine toggling button; replaced it with an if statement(something I actually understand) -->    <div>
             <form action="index.php" method="get" class="filter-choices"> 
-                <button type="submit" name="category" value="<?= $chicken_value ?>" class="filter-choices-button <?= $chicken_class?>"> 
+                <button type="submit" name="category" value="<?= e($chicken_value) ?>" class="filter-choices-button <?= e($chicken_class) ?>"> 
                  Chicken
                 </button>
 
-                <button type="submit" name="category" value="<?= $beef_value ?>" class="filter-choices-button <?= $beef_class?>">
+                <button type="submit" name="category" value="<?= e($beef_value) ?>" class="filter-choices-button <?= e($beef_class) ?>">
                     Beef
                 </button>
 
                 
-                <button type="submit" name="category" value="<?= $veg_value ?>" class="filter-choices-button <?= $veg_class?>">
+                <button type="submit" name="category" value="<?= e($veg_value) ?>" class="filter-choices-button <?= e($veg_class) ?>">
                     Vegetarian
                 </button>
                 
                 
-                <button type="submit" name="category" value="<?= $sea_value ?>" class="filter-choices-button <?= $sea_class?>">
+                <button type="submit" name="category" value="<?= e($sea_value) ?>" class="filter-choices-button <?= e($sea_class) ?>">
                     Seafood
                 </button>
                 
                 
-               <button type="submit" name="category" value="<?= $pork_value ?>" class="filter-choices-button <?= $pork_class?>">
+               <button type="submit" name="category" value="<?= e($pork_value) ?>" class="filter-choices-button <?= e($pork_class) ?>">
                     Pork
                 </button>
                 
                 
-                <button type="submit" name="category" value="<?= $turkey_value ?>" class="filter-choices-button <?= $turkey_class?>">
+                <button type="submit" name="category" value="<?= e($turkey_value) ?>" class="filter-choices-button <?= e($turkey_class)?>">
                     Turkey
                 </button>
 
@@ -198,7 +196,7 @@ $errors = search_error($search);                     //array for errors
 
     <!-- NO MATCH====================================================  -->
     <?php if ( $search !== '' && empty($recipes)): ?> <!--if the input has no match with anything in the array-->
-        <p>Sorry we don't have<?= e($search)?>!</p> <!--display this-->
+        <p>Sorry we don't have <?= e($search)?>!</p> <!--display this-->
     <?php endif; ?>
     <!--=============================================================  -->
 

@@ -70,3 +70,13 @@ ChatGPT-6:
 //AI to help tighten my Case Study content
 <br>
 //AI to help fix image responsiveness and elements on recipe page 
+<br>
+//AI helped me reorganize the code in my add-recipe.php and edit-recipe.php pages. Originally, my image uploads could run even when the form had validation errors. AI showed me how to check for errors before uploading images and check again before updating the database.
+<br>
+//AI to help understand $_FiLES, isset(), and upload error checks when uploading images. Helped me rearagnge my code order and fix my uploading images since I was using if/else so if the title was empty but the image was filled it would be sent to the db. To avoid this AI showed me how to seperate my code and order it
+<br>
+//AI to help clean/reorganize up my code for edit + add recipe pages
+<br>
+AI helped me improve error handling for missing recipe IDs and recipes that don't exist in the database
+<br>
+//AI helped me review my PHP code against the project's security requirements, including SQL injection prevention, output escaping, CSRF protection, authentication, and image upload validation

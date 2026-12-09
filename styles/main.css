@@ -674,6 +674,27 @@ body{
             color: var(--dark-brown);
             text-align: center;
         }
+
+        .home-button{
+            cursor: pointer;
+            border-radius: var(--box-corner);
+            border: 2px solid var(--dark-brown);
+            padding: 20px;
+            transition: transform 0.3s ease;
+            
+            a{
+                text-decoration: none;
+                color: var(--dark-brown);
+            }
+        }
+
+        .home-button:hover{
+            transform: scale(1.1);
+            background-color: var(--dark-brown);
+            a{
+                color: var(--primary);
+            }
+        }
         
         nav{
             position:static;
@@ -805,7 +826,7 @@ body{
       
      
         .login-error{
-            color: var(--primary-light);
+            color: var(--dark-brown);
             text-align: center;
             font-weight: 700;
             text-transform: uppercase;
@@ -958,25 +979,24 @@ body{
         }
 
         .cs-button{
-            
-            a{
-                text-decoration: none;
-                font-weight: 700;           
-                color: var(--dark-brown);
-
-            }
-               text-align: center;
+            text-align: center;
 
             cursor: pointer;
             padding: 20px 30px;
             border-radius: var(--box-corner);
             background-color: transparent;
             border: 1px solid var(--dark-brown);
-            
 
             text-transform: uppercase;
             transition:transform 0.3s ease;
-                
+
+
+            a{
+                text-decoration: none;
+                font-weight: 700;           
+                color: var(--dark-brown);
+
+            }
                
         }
         .cs-button:hover{
@@ -1142,6 +1162,7 @@ body{
         .login-page, .add-recipe-page, .delete-recipe-page{
             padding: 20px;
             margin-top: 120px;
+            
 
             .add-recipe{
                     
@@ -1161,34 +1182,63 @@ body{
         }
 
         .recipe-main{
-                padding: 40px;
-            
-            .recipe-overview{
-                    padding: 40px 40px 0 40px;
-                    gap: var(--small-gap);
+                margin-top: 0;
+        padding-top: 100px;
 
+            .recipe-overview{
+                    padding: 40px 15px;
+                    gap: var(--small-gap);
 
                 .recipe-info{
                     flex-direction: column;
+                    padding: 0 10px;
 
                     .recipe-photo{
-                        width: 300px;
+                        width: 100%;
+                        max-width: 300px;
+                        min-width: 0;
                     }
                 }
-
 
                 .ingredients-and-instructions{
                     flex-direction: column;
 
+                    .ingredients{
+                        padding: 20px;
+                        width: 100%;
+                        min-width: 0;
+
+                        .servings-and-timing{
+                            width: 100%;
+                        }
+
+                        .servings{
+                            padding: 0 10px;
+                            width: 50%;
+                        }
+                    }
+                    
+
                     .instructions{
+                        padding: 0 10px;
                         .instructions-title{
                             font-size: var(--sub-heading-text);
                             margin-bottom: 10px;
                         }
 
-                        .step-desc-right{
-                            gap: 10px;
+                        .step-format{
+                            .step-desc-right{
+                               gap: 10px;
+                            
+                                img{
+                                    width: 80%;
+                                }
+                            }
+
+
                         }
+
+                     
                     }
                 }
 

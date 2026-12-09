@@ -1,5 +1,7 @@
 <?php
+
 declare(strict_types=1);
+
 session_start();
 
 
@@ -12,11 +14,21 @@ $id = (int) $_GET ['recipe_id']; //getting id from URL..
 
 $sql = 'SELECT * FROM recipes WHERE recipe_id = ?'; //was missing the ? smh
 $results = mysqli_execute_query(
-    $conn, $sql, [$id]
+    $conn,
+    $sql,
+    [$id]
 );
-$recipe_id = mysqli_fetch_assoc($results); //fetches ONE row 
 
-$ingredients = explode("\n", $recipe_id["ingredients"]); //used AI to help figure out how to explode with line breaks (so i don't need to reupload my db)
+$recipe_id = mysqli_fetch_assoc($results); //fetches ONE row
+
+//AI generated code for if recipe-id does not exist -> error page
+if ($recipe_id === null) {
+    http_response_code(404);
+    exit('Recipe does not exist!');
+}
+
+//used AI to help figure out how to explode with line breaks (so i don't need to reupload my db)
+$ingredients = explode("\n", $recipe_id["ingredients"]);
 $steps = explode("*", $recipe_id["steps"]);
 $steps_image = explode("*", $recipe_id["steps_image"]);
 ?>
@@ -35,9 +47,11 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
 <body>
 
     <header>
+
         <?php
             $root = '';
-            include __DIR__  . '/includes/header.php'; //DIR = folder for THIS SPECIFIC PAGE + '(instructions on where to go from there)'
+            include __DIR__  . '/includes/header.php';
+             //DIR = folder for THIS SPECIFIC PAGE + '(instructions on where to go from there)'
         ?>
 
           
@@ -48,7 +62,7 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
     <main class="recipe-main">
         <div class="recipe-overview">
             
-            <a href="index.php" div class="recipe-nav">
+            <a href="index.php" class="recipe-nav">
                 <img src="assets/arrow-left.svg" alt="back arrow">
                 <p>All Recipes</p>
             </a>
@@ -77,7 +91,8 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
                     <div class="servings-and-timing">
                         <div id="hr-line" class="servings">
                             <p class="label">Servings</p>
-                            <p class="value"><?=e((string)$recipe_id["servings"])?></p> <!--AI help troublesoot...need to add (string) since this is a integer not text-->
+                            <p class="value"><?=e((string)$recipe_id["servings"])?></p> 
+                            <!--AI help troubleshoot line above: need to add (string) since this is a integer not text-->
                         </div>
                         
                         <div class="servings">
@@ -93,7 +108,7 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
                     <div class="ingredients-list-box">
                         <h2>ingredients</h2>
                         <ul class="ingredients-list">
-                            <?php foreach ($ingredients as $ingredient):?>
+                            <?php foreach ($ingredients as $ingredient) :?>
                                 <li><?= e($ingredient)?></li>
                             <?php endforeach?>
                             
@@ -119,32 +134,29 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
 
                         <div class="step-desc-right">
                             <!--AI helped figured out how to double explode...split into more parts-->
-                            <?php foreach ($steps as $key => $step):?>  <!--Loop through the array[steps] and keep track of the position[key] and the text for that step is kept in [step]-->
+                            <?php foreach ($steps as $key => $step) :
+                                ?>  <!--Loop through the array[steps] and keep track of the position[key] and the text for that step is kept in [step]-->
                                     <?php               //creates array from string
                                         $step_parts = explode(":", $step, 2); // split the string even further into TWO parts (so its everything before ':' and after)
-                                                                                //$step = the text of the specific array line being  user...so for ex step 1 text only
+                                                                              //$step = the text of the specific array line being  user...so for ex step 1 text only
                                     ?>
 
                                     <h3><?= e($step_parts[0]) ?></h3>
-                                    <p> <?=e($step_parts[1])?></p>
+                                    <p><?= e($step_parts[1]) ?? '' ?></p> 
+                                    <!-- //AI recommended ?? '' for safety -->
 
-                                    <img src="<?=e($steps_image[$key])?>" alt="step image">
+                                    <img src="<?= e($steps_image[$key]) ?? '' ?>" alt="step image">
                                
                                  <hr>
                             <?php endforeach?> 
 
 
                         </div>
-                            <!-- the key = what postion i'm on, the step is whats in the postion...so steps_image[key] works better than having to write [1]...[2]...-->
+                            <!-- the key = what position i'm on, the step is whats in the position...so steps_image[key] works better than having to write [1]...[2]...-->
                        
 
                     </div>
-
-
-
-
                 </div>
-            
             
             </div>
 
@@ -153,7 +165,7 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
 
     <footer>
       
-            <a class="next-recipe" href="index.php" div class="recipe-nav">
+            <a class="next-recipe" href="index.php" class="recipe-nav">
                 <img src="assets/arrow-right.svg" alt="arrow pointing right">
                 <p>lets look at another recipe</p>
             </a>
@@ -161,6 +173,10 @@ $steps_image = explode("*", $recipe_id["steps_image"]);
     </footer>
 
 </body>
+
+     <script src="scripts/main.js"></script>   
+
+
 </html>
 
 

@@ -7,6 +7,12 @@ config_production.php
 /assets/uploads/*
 
 
+#PHP_CodeSniffer#
+###################
+/vendor/
+/composer.json
+/composer.lock
+
 # Compiled source #
 ###################
 *.com

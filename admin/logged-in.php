@@ -1,12 +1,14 @@
 <?php
+
 declare(strict_types=1);
-session_start();
+
+require_once __DIR__ . '/../includes/session.php';
 
 
 //guard
 if (!isset($_SESSION['user_id'])) {
-  header('Location: ../login.php');
-  exit;
+    header('Location: ../login.php');
+    exit;
 }
 
 
@@ -20,7 +22,7 @@ if (!isset($_SESSION['user_id'])) {
     <title>Admin Logged In</title>
     
     <link rel="stylesheet" href="../styles/normalize.css">
-    <link rel="stylesheet" href="../styles/main.css"> <!--renamed to main bc xxamp wasn't loading it when it was called styles???-->
+    <link rel="stylesheet" href="../styles/main.css"> 
 </head>
 
 <body>
@@ -32,7 +34,12 @@ if (!isset($_SESSION['user_id'])) {
     </header>   
 
     <main class="login-page">
-          <h2 class="welcome-h2">You are Logged In! Welcome!</h2>
+      <h2 class="welcome-h2">You are Logged In! Welcome!</h2>
+
+      <div class="home-button">
+        <a href="../index.php">Check Out Recipes!</a> 
+      </div>
+
     </main>
     
        <script src="../scripts/main.js"></script>   

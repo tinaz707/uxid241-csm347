@@ -24,14 +24,22 @@ function search_error (string $search): array{ //define blank search error
     
     $errors=[];    
 
-    if(isset($_GET['name'])){ //if the name field was submitted
-        if ($search === ''){  //if its empty then its an error
-            $errors[] = 'Search can not be empty!';
-        }
+    // if(isset($_GET['name'])){ 
+    //     if ($search === ''){  
+    //         $errors[] = 'Search can not be empty!';
+    //     }
+    // }
+
+    //AI said this could be simplified so I used a similar format I've done on different pages
+    if(isset($_GET['name']) && $search === ''){
+        $errors[] = 'Search can not be empty!';
     }
+
     
     return $errors;
 }
+
+
 // ========================================================================
 
 
@@ -60,7 +68,7 @@ function recipe_card(array $recipe):string{
         return '
                 <div class="recipe-card">
                     <a class="recipe-card-link" href="recipe.php?recipe_id='.(int)($recipe["recipe_id"]).'">
-                    <img src="'.e($recipe["main_image"]).'">
+                    <img src="'.e($recipe["main_image"]).'" alt="Completed Recipe Image">
   
                 <div class="card-description">
                                 <h2>'.e($recipe["title"]).'</h2>  
