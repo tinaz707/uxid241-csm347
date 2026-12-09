@@ -80,3 +80,5 @@ ChatGPT-6:
 AI helped me improve error handling for missing recipe IDs and recipes that don't exist in the database
 <br>
 //AI helped me review my PHP code against the project's security requirements, including SQL injection prevention, output escaping, CSRF protection, authentication, and image upload validation
+<br>
+//Used AI to generate responsive css for tablet viewing on recipe.php and for case-study.html mobile

@@ -29,7 +29,7 @@
                 YUM! is an online cookbook built with PHP, MySQL, HTML, and CSS. Users are able to browse recipes, search recipes through a search bar, and filter recipes by categories. It also has a login where authorized users can add, edit, and delete recipes! 
             </p>
             <p>
-                My main challenge was using PHP, a language I hadn't even used before, to get each of these features to work together. By the end of ten weeks of development, YUM! Became a functional website!
+                My main challenge was using PHP, a language I hadn't even used before, to get each of these features to work together. By the end of ten weeks of development, YUM! became a functional website!
             </p>
         
         </section>
@@ -37,7 +37,7 @@
         <!-- CHALLENGES=============================================== -->
         <section>
             <h2>Context and Challenge</h2>
-            <p>With ten weeks, a folder full of recipe images, a spreadsheet of 40 recipe details, and myself, I took it upon myself to create an accessible cookbook recipe! The website was designed for users looking for a quick recipe to make, while also allowing authorized users to be able to manage their recipes.
+            <p>With ten weeks, a folder full of recipe images, a spreadsheet of 40 recipe details, and myself, I took it upon myself to create an accessible online cookbook! The website was designed for users looking for a quick recipe to make, while also allowing authorized users to be able to manage their recipes.
 </p>
             
             </p>
@@ -64,7 +64,7 @@
 
                 <div class="logo">
                     <p>
-                        Before I jumped straight into coding the front-end, created wireframes in Figma to get a basis of how I might want the layout. Once I was confident with my designs I moved onto branding. I used Procreate and experimented with potential logos and names before creating YUM!
+                        Before I jumped straight into coding the front-end, I created wireframes in Figma to get a basis of how I might want the layout. Once I was confident with my designs I moved onto branding. I used Procreate and experimented with potential logos and names before creating YUM!
                     </p>
 
                     <img src="assets/images/case-study/logo-designs.png" alt="process of YUM!'s logo design">
@@ -85,13 +85,14 @@
                     <div class="group-img">
 
                         <figure>
-                            <img src="assets/images/case-study/HP-design.png" alt="Design of YUM!'s homepage">
                             <figcaption>Homepage</figcaption>
+                            <img src="assets/images/case-study/HP-design.png" alt="Design of YUM!'s homepage">
                         </figure>
 
                           <figure>
-                        <img src="assets/images/case-study/recipe-page-design.png" alt="Design of YUM!'s individual recipe page">
                             <figcaption>Recipe Page</figcaption>
+
+                            <img src="assets/images/case-study/recipe-page-design.png" alt="Design of YUM!'s individual recipe page">
                         </figure>
                     </div>
         
@@ -112,6 +113,8 @@
 
                 <p>To prepare all the recipe data, a classmate used Claude Code to organize the original files and rename images.  I also used ChatGPT to fill in any missing information before using the AI to combine multiple spreadsheet pages into one. Then I imported it into a MySQL database.</p>
 
+                <img src="assets/images/case-study/excel-db.png" alt="final excel sheet of all recipe data merged">
+
                 <p>While I could have separated the ingredients, steps, and images into their own tables, I decided to keep my database simple. Since I was learning this new language, I wanted a structure that didn't overcomplicate things for myself. </p>
                 <img src="assets/images/case-study/tables.png" alt="tables used in YUM!'s database">
             </div>
@@ -123,7 +126,11 @@
             
                 <p>To address this, I decided to include a separate confirmation page so users would be taken there first. Then users would have another chance to confirm their delete. While it added another step, it reduced the risk of a user or even myself accidentally deleting a recipe.</p>
             
-                <img src="assets/images/case-study/delete-confirm.jpeg" alt="Snippit of YUM!'s recipe delete page">
+                <img src="assets/images/case-study/delete-confirm.jpeg" alt="Snippet of YUM!'s recipe delete page">
+            
+                <p>I also added a PHP admin guard to prevent users who aren't logged in from accessing pages the admin pages. Without this, anyone could access these pages and make changes to the recipes. By adding the guard, I was able to keep these features restricted to authorized users.</p>
+
+                <img src="assets/images/case-study/PHP-Session-Guard.png" alt="PHP code used for my session guard" >
             </div>
         </section>
 
@@ -133,9 +140,63 @@
 
             <p>To make browsing through 40 recipes easier, I included a search bar and category buttons to give users different ways of exploring all the recipes. </p>
         
-            <p>Authorized users can add, edit, delete and also upload images for any new recipes so they fit with the rest. To keep the casual user and authorized users separate, I kept admin pages restricted for authorized users by using PHP sessions and session guards</p>
+            <p>Authorized users can add, edit, delete and also upload images for any new recipes so they fit with the rest. To keep the casual user and authorized users separate, I kept admin pages restricted for authorized users by using PHP sessions and session guards.</p>
 
-            <img src="assets/images/case-study/PHP-Session-Guard.png" alt="PHP lines of code for session guard">
+                  <figure>
+                    <figcaption>Homepage Not Logged In</figcaption>
+                    <img src="assets/images/case-study/HP_nolog.jpeg" alt="Design of YUM!'s Homepage Not logged-in">
+                </figure>  
+
+               <figure>                            
+                    <figcaption>Homepage Logged In</figcaption>
+                    <img src="assets/images/case-study/HP-Loggedin.jpeg" alt="Design of YUM!'s Homepage logged-in">
+                </figure>
+
+
+
+                <div class="group-img">
+                    <figure>                            
+                            <figcaption>Add Recipe Page</figcaption>
+                            <img src="assets/images/case-study/add-page.jpeg" alt="Design of YUM!'s add page">
+                        </figure>    
+                        
+                     <figure>                            
+                        <figcaption>Edit Recipe Page</figcaption>
+                        <img src="assets/images/case-study/edit-page.jpeg" alt="Design of YUM!'s edit page">
+                    </figure>
+
+                   
+                    
+                    
+                </div>
+                     <figure>                            
+                        <figcaption>Delete Recipe Page</figcaption>
+                        <img src="assets/images/case-study/delete.jpeg" alt="Design of YUM!'s delete page">
+                    </figure>
+
+                        <figure>                            
+                            <figcaption>Log In Page</figcaption>
+                            <img src="assets/images/case-study/log-in.jpeg" alt="Design of YUM!'s log-in page">
+                        </figure>    
+                        
+                     <figure>                            
+                        <figcaption>Logged In Confirmation Page</figcaption>
+                        <img src="assets/images/case-study/logged-in.jpeg" alt="Design of YUM!'s logged-in page">
+                    </figure>
+
+                     <figure>                            
+                        <figcaption>Recipe Page</figcaption>
+                        <img src="assets/images/case-study/recipe-page.jpeg" alt="Design of YUM!'s recipe page">
+                    </figure>
+           
+                     <figure class="responsive-design-all">                            
+                        <figcaption>Responsive Design</figcaption>
+                        <img src="assets/images/case-study/responsive-design-all.png" alt="Responsive Design of YUM!'s recipe page">
+                    </figure>
+                    
+                    <div class="cs-button">
+                        <a href="https://digmstudents.westphal.drexel.edu/~csm347/idm232/" target="_blank">Check Out YUM! Live</a>
+                    </div>
         </section>
 
         <!-- RESULTS=============================================== -->
@@ -148,9 +209,6 @@
             <p>I did eventually go back through my code and updated lines so everything I had made sense to me and wasn't just kept because it worked. Next time, I would love to try giving myself more time to thoroughly work through my coding issues I come across independently and focus on understanding my solutions before moving forward. </p>
         </section>
 
-        <div class="cs-button">
-            <a href="https://digmstudents.westphal.drexel.edu/~csm347/idm232/" target="_blank">Check Out YUM!</a>
-        </div>
 
 
 
