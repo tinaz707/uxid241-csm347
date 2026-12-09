@@ -34,7 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') { //once user clicks confirms delete.
   // ====================================
 
 
-    $recipe_id = (int) $_POST['recipe_id']; //int is converting to a integer since  post values are strings.. === DELETE
+    $recipe_id = (int) $_POST['recipe_id'] ?? 0; //int is converting to a integer since  post values are strings.. === DELETE
+
+      //AI GENERATED - for security
+      if ($recipe_id <= 0) {
+          http_response_code(400);
+          exit('Invalid recipe ID.');
+      }
+
     $sql = 'DELETE FROM recipes WHERE recipe_id = ?'; //AI troubleshoot...I had 'id' when i just needed 'recipe_id' bc that is whats in my db
 
     mysqli_execute_query(
